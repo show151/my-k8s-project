@@ -84,3 +84,15 @@ spec:
       - name: html-volume
         configMap:
           name: my-profile-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-nginx
+spec:
+  selector:
+    app: my-nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
